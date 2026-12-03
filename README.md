@@ -79,9 +79,7 @@ This is a learning project, **not financial advice**.
 
 1. Click the **Open in Colab** badge above.
 2. Download `all_currencies.csv` (see [`data/README.md`](data/README.md)).
-3. Either:
-   - drag the file into Colab's **Files** panel (it lands in `/content/`), or
-   - put it in a Google Drive folder called `Neural network dataset` (the notebook mounts Drive automatically).
+3. Put it in a Google Drive folder called `Neural network dataset` (in My Drive). The first cell mounts Drive and reads the file from there.
 4. **Runtime → Run all.**
 
 ### Option 2: Locally
@@ -94,15 +92,18 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Download `all_currencies.csv` into the `data/` folder (see [`data/README.md`](data/README.md)), then:
+Download `all_currencies.csv` into the `data/` folder (see [`data/README.md`](data/README.md)). The notebook is written for Colab, so in the first cell:
+
+1. delete the two Google Drive lines (`from google.colab import drive` and `drive.mount(...)`), and
+2. change `BASE` to `"../data"`.
+
+Then:
 
 ```bash
 jupyter notebook notebooks/Numpy_Crypto.ipynb
 ```
 
 and run all cells. The full run takes a few minutes on a laptop CPU. No GPU is needed.
-
-**Custom data location:** set the environment variable `CRYPTO_DATA_DIR` to the folder that contains `all_currencies.csv`.
 
 ---
 
